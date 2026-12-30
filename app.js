@@ -35,7 +35,7 @@ const I18N = {
     navProcess: 'Process',
     navDemo: 'Free Demo',
     navCta: 'Request Free Demo',
-    heroBadge: 'Anything & Everything • أي حاجة وكل حاجة',
+    heroBadge: 'Anything & Everything',
     heroTitle: 'We Build <span class="gradient-text">Anything &amp; Everything</span> Your Business Needs to Scale.',
     heroSub: 'From custom <strong>website systems</strong> and <strong>mobile apps</strong> to high-converting <strong>digital portfolios</strong> and <strong>AI-powered automation</strong> — try our live demos and request your <strong>free custom demo</strong> before you commit.',
     heroPrimaryCta: 'Request a Free Demo',
@@ -79,7 +79,7 @@ const I18N = {
     navProcess: 'آلية العمل',
     navDemo: 'ديمو مجاني',
     navCta: 'اطلب ديمو مجاني',
-    heroBadge: 'أي حاجة وكل حاجة • Anything & Everything',
+    heroBadge: 'أي حاجة وكل حاجة',
     heroTitle: 'نبني <span class="gradient-text">أي حاجة وكل حاجة</span> يحتاجها عملك للانطلاق والنمو.',
     heroSub: 'من <strong>أنظمة المواقع</strong> و<strong>تطبيقات الموبايل</strong> إلى <strong>البورتفوليو الرقمي</strong> و<strong>حلول الذكاء الاصطناعي</strong> — جرّب نماذجنا الحية واطلب <strong>ديمو مجاني مخصص</strong> قبل أي التزام.',
     heroPrimaryCta: 'اطلب ديمو مجاني الآن',
@@ -139,6 +139,7 @@ function applyLanguage() {
   };
 
   setText('.pill-badge span:last-child', t.heroBadge);
+  setText('#footerSlogan', t.heroBadge);
   setHtml('.hero-title', t.heroTitle);
   setHtml('.hero-subtitle', t.heroSub);
   setText('.hero-cta .btn-primary span', t.heroPrimaryCta);
