@@ -4,7 +4,7 @@
  * Use country code + number, digits only (no "+", spaces, or dashes).
  * Example: '201001234567' (Egypt) or '14155552671' (US)
  */
-const WHATSAPP_BUSINESS_NUMBER = 'YOUR_WHATSAPP_NUMBER';
+const WHATSAPP_BUSINESS_NUMBER = '201131350415';
 const LANG_KEY = 'everything_main_lang';
 let currentLang = localStorage.getItem(LANG_KEY) === 'ar' ? 'ar' : 'en';
 
