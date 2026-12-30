@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Portfolio Showcase Demo | everything.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Everything Demo Ribbon -->
+  <div class="demo-ribbon">
+    <div class="container ribbon-inner">
+      <span id="ribbonLabel">
+        <strong>Live Demo #4</strong> by <strong>everything.</strong> — Digital Portfolio Showcase
+      </span>
+      <div class="ribbon-actions">
+        <div class="preset-switcher" aria-label="Switch portfolio persona">
+          <button type="button" class="preset-btn active" data-preset="founder" data-i18n="pFounder">Founder</button>
+          <button type="button" class="preset-btn" data-preset="architect" data-i18n="pArchitect">Architect</button>
+          <button type="button" class="preset-btn" data-preset="agency" data-i18n="pAgency">Agency</button>
+        </div>
+        <button type="button" class="lang-btn" id="langToggle" aria-label="Switch language">العربية</button>
+        <a href="../../index.html#request" class="ribbon-cta" data-i18n="ribbonCta">Get Your Portfolio →</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="portfolio-shell">
+    <div class="container">
+      <!-- Profile Hero -->
+      <section class="profile-hero">
+        <div class="profile-avatar" id="profileAvatar">K</div>
+        <div class="profile-info">
+          <span class="avail-pill"><span class="dot"></span> <span id="availText">Available for Advisory &amp; Projects</span></span>
+          <h1 id="profileName">Karim Mansour</h1>
+          <p class="profile-role" id="profileRole">Product Founder &amp; Tech Strategist</p>
+          <p class="profile-bio" id="profileBio">
+            Helping startups go from idea to 10,000+ users through clean product design and scalable systems.
+          </p>
+          <div class="profile-actions">
+            <a href="../../index.html#request" class="btn-primary" data-i18n="bookCallBtn">Request Similar Portfolio</a>
+            <button type="button" class="btn-ghost" id="copyProfileBtn" data-i18n="shareBtn">Share Profile Link</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Strip -->
+      <section class="stats-strip" id="statsStrip"></section>
+
+      <!-- Selected Work / Case Studies -->
+      <section class="work-section">
+        <div class="section-head">
+          <h2 data-i18n="workTitle">Selected Case Studies</h2>
+          <span class="hint" data-i18n="workHint">Click any project to view full impact details</span>
+        </div>
+        <div class="projects-grid" id="projectsGrid"></div>
+      </section>
+
+      <!-- Expertise Chips -->
+      <section class="skills-section">
+        <h2 data-i18n="skillsTitle">Core Capabilities</h2>
+        <div class="skills-wrap" id="skillsWrap"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Case Study Modal -->
+  <div class="modal-backdrop" id="caseModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-labelledby="caseTitle">
+      <div class="modal-top">
+        <span class="case-tag" id="caseTag"></span>
+        <button type="button" class="close-x" id="closeCaseBtn" aria-label="Close">✕</button>
+      </div>
+      <h2 id="caseTitle"></h2>
+      <p id="caseSummary"></p>
+      <div class="case-metrics" id="caseMetrics"></div>
+      <a href="../../index.html#request" class="btn-primary btn-full" data-i18n="modalCta">Build a Portfolio Like This</a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="demo.js"></script>
+</body>
+</html>

@@ -43,6 +43,8 @@ const I18N = {
     demosKicker: 'Interactive Showcase',
     demosTitle: 'Try Our Live Demos Right Now',
     demosSub: 'Click any live product below to test both the Customer & Admin experience.',
+    faqKicker: 'Quick Answers',
+    faqTitle: 'Frequently Asked Questions',
     showcaseFooter: 'Click any pillar above to request a free demo on WhatsApp',
     showcaseTag: 'everything. • select a service',
     servicesKicker: 'Our Services',
@@ -88,6 +90,8 @@ const I18N = {
     demosKicker: 'نماذج تفاعلية حية',
     demosTitle: 'جرّب أنظمتنا الحية الآن',
     demosSub: 'اضغط على أي نموذج بالأسفل لتجربة واجهة العميل ولوحة تحكم الإدارة معاً.',
+    faqKicker: 'إجابات سريعة',
+    faqTitle: 'الأسئلة الشائعة',
     showcaseFooter: 'اضغط على أي خدمة أعلاه لطلب ديمو مجاني عبر واتساب',
     showcaseTag: 'everything. • اختر خدمة',
     servicesKicker: 'خدماتنا',
@@ -211,12 +215,34 @@ function applyLanguage() {
         ['نظام الحجوزات والعمليات الذكي', 'نماذج عيادة وصالون واستشارات مع مواعيد لحظية ولوحة تحكم المالك.'],
         ['المتجر الإلكتروني وإدارة المخزون', 'واجهة متجر، أكواد خصم، خصم تلقائي للمخزون، وإدارة كاملة للمنتجات.'],
         ['موظف استقبال ذكي 24/7 وصائد عملاء', 'علّم الذكاء الاصطناعي أسئلة نشاطك وشاهده يسجل العملاء المهتمين تلقائياً.'],
+        ['بورتفوليو رقمي تفاعلي', 'تبديل فوري بين ملف مؤسس ومصمم ووكالة إبداعية مع دراسات حالة.'],
       ]
     : [
         ['Smart Booking & Operations', 'Clinic, Salon & Consulting presets with live slots and Owner Dashboard.'],
         ['E-Commerce & Inventory Hub', 'Storefront, cart promos, live stock deduction, and full product management.'],
         ['24/7 AI Receptionist & Leads', 'Train the AI live with custom FAQs and watch it qualify leads automatically.'],
+        ['Digital Portfolio Showcase', 'Switch between Founder, Architect & Agency profiles with case studies.'],
       ];
+
+  const faqCopy = currentLang === 'ar'
+    ? [
+        ['هل الديمو المخصص مجاني 100% فعلاً؟', 'نعم! نبني لك نموذجاً تفاعلياً مخصصاً لعملك مجاناً تماماً لتشاهد جودة شغلنا قبل أي التزام مادي.'],
+        ['كم يستغرق تنفيذ الموقع أو التطبيق أو حل الذكاء الاصطناعي؟', 'البورتفوليو الرقمي يستغرق 5–7 أيام، أنظمة المواقع والذكاء الاصطناعي 1–3 أسابيع، وتطبيقات الموبايل 3–5 أسابيع.'],
+        ['هل أمتلك الموقع والدومين والكود البرمجي بالكامل؟', 'بالتأكيد 100%. كل ما نبنيه لعملك — الدومين والاستضافة والكود — ملكك بالكامل.'],
+        ['هل يمكن بناء المشروع باللغتين العربية والإنجليزية؟', 'نعم، جميع مواقعنا ولوحات التحكم وتطبيقات الموبايل والذكاء الاصطناعي تدعم العربية (RTL) والإنجليزية (LTR) بسلاسة.'],
+      ]
+    : [
+        ['Is the custom demo really 100% free?', 'Yes! We build a working preview or interactive mockup for your business at zero cost so you can see our quality before paying anything.'],
+        ['How fast can you deliver my website, app, or AI solution?', 'Digital portfolios take 5–7 days. Custom web systems and AI chatbots take 1–3 weeks. Mobile apps take 3–5 weeks depending on features.'],
+        ['Do I own the website, domain, and source code?', '100% yes. Everything we build for your business—domain, hosting, and code—belongs completely to you.'],
+        ['Can you build my project in both Arabic and English?', 'Absolutely. All our websites, dashboards, mobile apps, and AI bots can be delivered bilingual with full Arabic (RTL) and English (LTR) support.'],
+      ];
+  document.querySelectorAll('.faq-item').forEach((item, i) => {
+    if (faqCopy[i]) {
+      item.querySelector('summary').textContent = faqCopy[i][0];
+      item.querySelector('p').textContent = faqCopy[i][1];
+    }
+  });
   document.querySelectorAll('.demo-tile').forEach((tile, i) => {
     if (demoTilesCopy[i]) {
       tile.querySelector('h3').textContent = demoTilesCopy[i][0];
