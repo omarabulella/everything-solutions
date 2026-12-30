@@ -428,8 +428,8 @@ function applyLanguage() {
   });
 
   const footerLinksCopy = currentLang === 'ar'
-    ? ['خدماتنا', 'نماذج الحلول', 'آلية العمل', 'ديمو مجاني', 'إنستغرام']
-    : ['Services', 'Blueprints', 'Process', 'Free Demo', 'Instagram'];
+    ? ['خدماتنا', 'نماذج الحلول', 'آلية العمل', 'ديمو مجاني', 'إنستغرام', 'hello@startwitheverything.com']
+    : ['Services', 'Blueprints', 'Process', 'Free Demo', 'Instagram', 'hello@startwitheverything.com'];
   document.querySelectorAll('.footer-links a').forEach((a, i) => {
     if (footerLinksCopy[i]) a.textContent = footerLinksCopy[i];
   });
