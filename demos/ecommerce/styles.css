@@ -236,17 +236,72 @@ html[dir='rtl'] h3 {
 
 /* Store Hero */
 .store-hero {
-  background: linear-gradient(135deg, var(--accent-soft) 0%, #ffffff 100%);
+  position: relative;
+  min-height: 230px;
+  background: #0f172a;
+  color: #ffffff;
   border-bottom: 1px solid var(--border);
-  padding: 2rem 0;
+  padding: 2.5rem 0;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.store-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.store-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0.45) 100%);
 }
 
 .hero-banner {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 1.25rem;
+}
+
+.hero-banner p {
+  color: #cbd5e1;
+}
+
+.trust-strip {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0.85rem 0;
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.trust-item strong {
+  display: block;
+  font-size: 0.88rem;
+}
+
+.trust-item span {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .trust-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .promo-pill {

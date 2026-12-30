@@ -1220,4 +1220,8 @@ html[dir='rtl'] .blueprint-cta {
   .form-row {
     grid-template-columns: 1fr;
   }
+
+  .preview-box {
+    display: none;
+  }
 }

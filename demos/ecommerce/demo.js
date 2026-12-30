@@ -2,6 +2,7 @@ const STORE_PRESETS = {
   fashion: {
     accent: '#6366f1',
     accentSoft: '#eef2ff',
+    heroImg: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=80',
     name: { en: 'Velvet & Co.', ar: 'فيلفيت أند كو' },
     tagline: { en: 'Modern Essentials Store', ar: 'متجر الأزياء العصرية' },
     initial: { en: 'V', ar: 'ف' },
@@ -20,6 +21,7 @@ const STORE_PRESETS = {
   tech: {
     accent: '#0284c7',
     accentSoft: '#f0f9ff',
+    heroImg: 'https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1400&q=80',
     name: { en: 'PulseTech Hub', ar: 'بالس تك للإلكترونيات' },
     tagline: { en: 'Smart Gadgets & Accessories', ar: 'أجهزة ذكية وإكسسوارات' },
     initial: { en: 'P', ar: 'ب' },
@@ -38,6 +40,7 @@ const STORE_PRESETS = {
   cars: {
     accent: '#dc2626',
     accentSoft: '#fef2f2',
+    heroImg: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=80',
     name: { en: 'Apex Motors Showroom', ar: 'معرض أبيكس للسيارات' },
     tagline: { en: 'Certified Cars & Auto Care', ar: 'سيارات معتمدة وخدمات ما بعد البيع' },
     initial: { en: 'A', ar: 'أ' },
@@ -124,6 +127,14 @@ const I18N = {
     showingWord: 'Showing',
     productsWord: 'products',
     nextLang: 'العربية',
+    st1Title: 'Fast Dispatch',
+    st1Sub: 'Same-day processing',
+    st2Title: '100% Authentic',
+    st2Sub: 'Verified quality guarantee',
+    st3Title: 'Easy Returns',
+    st3Sub: '14-day exchange policy',
+    st4Title: 'Flexible Payment',
+    st4Sub: 'Card, Cash & Installments',
     statusMap: { Processing: 'Processing', Shipped: 'Shipped', Delivered: 'Delivered' },
     actShip: 'Ship',
     actDeliver: 'Deliver',
@@ -196,6 +207,14 @@ const I18N = {
     showingWord: 'عرض',
     productsWord: 'منتجات',
     nextLang: 'English',
+    st1Title: 'شحن وتجهيز سريع',
+    st1Sub: 'تجهيز في نفس اليوم',
+    st2Title: 'منتجات أصلية 100%',
+    st2Sub: 'ضمان جودة معتمد',
+    st3Title: 'استبدال واسترجاع سهل',
+    st3Sub: 'خلال 14 يوماً',
+    st4Title: 'دفع مرن وتقسيط',
+    st4Sub: 'كاش، فيزا وتقسيط',
     statusMap: { Processing: 'قيد التجهيز', Shipped: 'تم الشحن', Delivered: 'تم التسليم' },
     actShip: 'شحن',
     actDeliver: 'تسليم',
@@ -338,6 +357,8 @@ function applyLanguage() {
   document.getElementById('storeInitial').textContent = preset.initial[currentLang];
   document.getElementById('heroHeadline').textContent = preset.headline[currentLang];
   document.getElementById('heroSub').textContent = preset.sub[currentLang];
+  const heroImg = document.getElementById('storeHeroImg');
+  if (heroImg && preset.heroImg) heroImg.src = preset.heroImg;
 
   document.getElementById('searchInput').placeholder = t.searchPh;
   document.getElementById('promoInput').placeholder = t.promoPh;
