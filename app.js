@@ -428,8 +428,8 @@ function applyLanguage() {
   });
 
   const footerLinksCopy = currentLang === 'ar'
-    ? ['خدماتنا', 'نماذج الحلول', 'آلية العمل', 'ديمو مجاني']
-    : ['Services', 'Blueprints', 'Process', 'Free Demo'];
+    ? ['خدماتنا', 'نماذج الحلول', 'آلية العمل', 'ديمو مجاني', 'إنستغرام']
+    : ['Services', 'Blueprints', 'Process', 'Free Demo', 'Instagram'];
   document.querySelectorAll('.footer-links a').forEach((a, i) => {
     if (footerLinksCopy[i]) a.textContent = footerLinksCopy[i];
   });
