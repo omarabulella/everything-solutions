@@ -5,6 +5,10 @@ const INDUSTRY_PRESETS = {
   clinic: {
     accent: '#4f46e5',
     accentSoft: '#eef2ff',
+    photo: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1400&q=80',
+    rating: { en: '★ 4.9 (320+ Verified Patients)', ar: '★ 4.9 (أكثر من 320 تقييم موثق)' },
+    heroHeadline: { en: 'Modern Care & Effortless Scheduling.', ar: 'رعاية حديثة وحجز مواعيد في ثوانٍ.' },
+    heroSub: { en: 'Choose your specialist, pick a slot, and get instant confirmation.', ar: 'اختر طبيبك وحدد الموعد المناسب مع تأكيد فوري.' },
     businessName: { en: 'NovaCare Clinic', ar: 'عيادة نوفا كير' },
     tagline: { en: 'Smart Appointments & Care', ar: 'حجوزات ذكية ورعاية متكاملة' },
     initial: { en: 'N', ar: 'ن' },
@@ -24,6 +28,10 @@ const INDUSTRY_PRESETS = {
   salon: {
     accent: '#db2777',
     accentSoft: '#fdf2f8',
+    photo: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1400&q=80',
+    rating: { en: '★ 4.9 (540+ Happy Clients)', ar: '★ 4.9 (أكثر من 540 عميلة سعيدة)' },
+    heroHeadline: { en: 'Luxury Beauty, Styled On Your Schedule.', ar: 'جمالك وعنايتك بموعد محجوز مسبقاً.' },
+    heroSub: { en: 'Reserve hair, skin, and spa sessions with our top stylists.', ar: 'احجزي جلسات الشعر والبشرة والسبا مع أفضل الخبيرات.' },
     businessName: { en: 'Aura Beauty Studio', ar: 'ستوديو أورا للتجميل' },
     tagline: { en: 'Hair, Skin & Luxury Spa', ar: 'العناية بالشعر والبشرة والسبا' },
     initial: { en: 'A', ar: 'أ' },
@@ -43,6 +51,10 @@ const INDUSTRY_PRESETS = {
   consulting: {
     accent: '#0284c7',
     accentSoft: '#f0f9ff',
+    photo: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=80',
+    rating: { en: '★ 5.0 (110+ Executive Sessions)', ar: '★ 5.0 (أكثر من 110 جلسة استشارية)' },
+    heroHeadline: { en: 'Strategic Clarity for Growing Teams.', ar: 'رؤية استراتيجية واضحة لنمو أعمالك.' },
+    heroSub: { en: 'Book 1-on-1 discovery calls, tech audits, and growth workshops.', ar: 'احجز جلسات الاستكشاف والتقييم التقني وورش النمو.' },
     businessName: { en: 'Apex Advisory', ar: 'أبيكس للاستشارات' },
     tagline: { en: 'Business, Tech & Growth Sessions', ar: 'استشارات الأعمال والتقنية والنمو' },
     initial: { en: 'X', ar: 'أ' },
@@ -359,6 +371,15 @@ function applyLanguage() {
   document.getElementById('brandTagline').textContent = preset.tagline[currentLang];
   document.getElementById('brandInitial').textContent = preset.initial[currentLang];
   document.getElementById('sumBusiness').textContent = preset.businessName[currentLang];
+
+  const heroPhoto = document.getElementById('heroPhoto');
+  if (heroPhoto && preset.photo) heroPhoto.src = preset.photo;
+  const heroRating = document.getElementById('heroRating');
+  if (heroRating && preset.rating) heroRating.textContent = preset.rating[currentLang];
+  const heroHeadline = document.getElementById('heroHeadline');
+  if (heroHeadline && preset.heroHeadline) heroHeadline.textContent = preset.heroHeadline[currentLang];
+  const heroSub = document.getElementById('heroSub');
+  if (heroSub && preset.heroSub) heroSub.textContent = preset.heroSub[currentLang];
 
   document.getElementById('customerName').placeholder = t.namePlaceholder;
   document.getElementById('customerPhone').placeholder = t.phonePlaceholder;

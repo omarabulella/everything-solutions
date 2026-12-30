@@ -282,6 +282,59 @@ html[dir='rtl'] td {
   background: var(--green);
 }
 
+/* Photographic Brand Hero */
+.brand-hero {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+  background: #0f172a;
+  color: #fff;
+  display: flex;
+  align-items: flex-end;
+}
+
+.brand-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.brand-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.35) 100%);
+}
+
+.brand-hero-inner {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 1.75rem;
+}
+
+.hero-rating {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+
+.brand-hero-inner h2 {
+  font-size: clamp(1.45rem, 2.8vw, 2.15rem);
+  margin-bottom: 0.25rem;
+}
+
+.brand-hero-inner p {
+  color: #cbd5e1;
+  font-size: 0.94rem;
+}
+
 /* Booking Layout */
 .booking-shell {
   padding: 2.25rem 0 4rem;
