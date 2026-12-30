@@ -10,6 +10,7 @@ let currentLang = localStorage.getItem(LANG_KEY) === 'ar' ? 'ar' : 'en';
 
 const form = document.getElementById('whatsappForm');
 const clientNameInput = document.getElementById('clientName');
+const clientPhoneInput = document.getElementById('clientPhone');
 const companyNameInput = document.getElementById('companyName');
 const serviceTypeSelect = document.getElementById('serviceType');
 const projectScopeSelect = document.getElementById('projectScope');
@@ -61,6 +62,8 @@ const I18N = {
     reqSub: 'Fill in the quick details on the right and click <strong>Request Free Demo on WhatsApp</strong>. Your request is formatted automatically — we\'ll prepare a free custom demo for your business with zero obligation.',
     lblName: 'Your Name *',
     phName: 'e.g. Sarah Ahmed',
+    lblPhone: 'Phone / WhatsApp (Optional)',
+    phPhone: 'e.g. +20 100 123 4567',
     lblCompany: 'Company / Brand (Optional)',
     phCompany: 'e.g. Horizon Studio',
     lblService: 'What do you want to build? *',
@@ -108,6 +111,8 @@ const I18N = {
     reqSub: 'املأ البيانات السريعة واضغط <strong>اطلب ديمو مجاني عبر واتساب</strong>. سيتم تنسيق رسالتك تلقائياً لنجهز لك نموذجاً مجانياً مخصصاً بدون أي التزام.',
     lblName: 'اسمك *',
     phName: 'مثال: سارة أحمد',
+    lblPhone: 'رقم الهاتف / واتساب (اختياري)',
+    phPhone: 'مثال: 01001234567',
     lblCompany: 'اسم الشركة / البراند (اختياري)',
     phCompany: 'مثال: هورايزون ستوديو',
     lblService: 'ماذا تريد أن تبني؟ *',
@@ -171,6 +176,8 @@ function applyLanguage() {
 
   setText('label[for="clientName"]', t.lblName);
   if (clientNameInput) clientNameInput.placeholder = t.phName;
+  setText('label[for="clientPhone"]', t.lblPhone);
+  if (clientPhoneInput) clientPhoneInput.placeholder = t.phPhone;
   setText('label[for="companyName"]', t.lblCompany);
   if (companyNameInput) companyNameInput.placeholder = t.phCompany;
   setText('label[for="serviceType"]', t.lblService);
@@ -476,6 +483,7 @@ function showToast(message) {
 function buildWhatsAppMessage() {
   const isAr = currentLang === 'ar';
   const name = clientNameInput.value.trim() || (isAr ? '[اسمك]' : '[Your Name]');
+  const phone = clientPhoneInput ? clientPhoneInput.value.trim() : '';
   const company = companyNameInput.value.trim();
   const service = serviceTypeSelect.value;
   const scope = projectScopeSelect.value;
@@ -487,6 +495,7 @@ function buildWhatsAppMessage() {
         'أهلاً فريق everything.! أرغب في طلب ديمو مجاني:',
         '',
         `• الاسم: ${name}`,
+        ...(phone ? [`• الهاتف: ${phone}`] : []),
         ...(company ? [`• الشركة/البراند: ${company}`] : []),
         `• الخدمة: ${service}`,
         `• المرحلة: ${scope}`,
@@ -497,6 +506,7 @@ function buildWhatsAppMessage() {
         'Hello everything. team! I would like to request a FREE demo:',
         '',
         `• Name: ${name}`,
+        ...(phone ? [`• Phone: ${phone}`] : []),
         ...(company ? [`• Company/Brand: ${company}`] : []),
         `• Service: ${service}`,
         `• Stage: ${scope}`,
@@ -519,6 +529,7 @@ function sanitizePhone(raw) {
 
 [
   clientNameInput,
+  clientPhoneInput,
   companyNameInput,
   serviceTypeSelect,
   projectScopeSelect,
