@@ -5,7 +5,7 @@ const WORKS = [
     year: '2026',
     tag: { en: 'Commercial Film', ar: 'فيلم إعلاني' },
     title: { en: 'Echoes of Cairo', ar: 'أصداء القاهرة' },
-    frameLabel: { en: '01 / FILM STILL', ar: '01 / لقطة سينمائية' },
+    image: 'images/work-1.jpg',
     gradient: 'linear-gradient(135deg, #18181b 0%, #431407 100%)',
     desc: {
       en: 'A 90-second 35mm-inspired brand film exploring morning light, craftsmanship, and quiet architecture across downtown Cairo.',
@@ -18,7 +18,7 @@ const WORKS = [
     year: '2026',
     tag: { en: 'Editorial Campaign', ar: 'حملة تصوير' },
     title: { en: 'Monolith Fall Lookbook', ar: 'كتالوج خريف مونوليث' },
-    frameLabel: { en: '02 / EDITORIAL', ar: '02 / تصوير أزياء' },
+    image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1000&q=80',
     gradient: 'linear-gradient(135deg, #0f172a 0%, #334155 100%)',
     desc: {
       en: 'Minimalist studio portraiture and brutalist set design for an independent menswear label launch.',
@@ -31,7 +31,7 @@ const WORKS = [
     year: '2025',
     tag: { en: 'Music Visual', ar: 'فيديو كليب' },
     title: { en: 'Midnight Frequency', ar: 'تردد منتصف الليل' },
-    frameLabel: { en: '03 / MUSIC VIDEO', ar: '03 / فيديو موسيقي' },
+    image: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1000&q=80',
     gradient: 'linear-gradient(135deg, #1e1b4b 0%, #312e81 100%)',
     desc: {
       en: 'Single-take nocturnal choreography lit with practical tungsten tubes and anamorphic lenses.',
@@ -44,7 +44,7 @@ const WORKS = [
     year: '2025',
     tag: { en: 'Visual Identity', ar: 'إخراج فني' },
     title: { en: 'Sand & Silence', ar: 'رمال وصمت' },
-    frameLabel: { en: '04 / EXHIBITION', ar: '04 / معرض بصري' },
+    image: 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1000&q=80',
     gradient: 'linear-gradient(135deg, #292524 0%, #78350f 100%)',
     desc: {
       en: 'Photographic series and print monograph shot in Siwa Oasis focusing on negative space and natural shadow.',
@@ -132,7 +132,7 @@ function render() {
     card.className = 'ed-card';
     card.innerHTML = `
       <div class="ed-frame" style="background:${w.gradient};">
-        <span>${w.frameLabel[currentLang]}</span>
+        <img src="${w.image}" alt="${w.title[currentLang]}" loading="lazy" />
       </div>
       <div class="ed-meta">
         <span>${w.tag[currentLang]}</span>
@@ -149,7 +149,7 @@ const lightbox = document.getElementById('lightbox');
 function openLightbox(work) {
   const vis = document.getElementById('lbVisual');
   vis.style.background = work.gradient;
-  vis.textContent = work.frameLabel[currentLang];
+  vis.innerHTML = `<img src="${work.image}" alt="${work.title[currentLang]}" />`;
   document.getElementById('lbMeta').textContent = `${work.tag[currentLang]} • ${work.year}`;
   document.getElementById('lbTitle').textContent = work.title[currentLang];
   document.getElementById('lbDesc').textContent = work.desc[currentLang];
