@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce &amp; Inventory Hub Demo | everything.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Everything Demo Ribbon -->
+  <div class="demo-ribbon">
+    <div class="container ribbon-inner">
+      <span id="ribbonLabel">
+        <strong>Live Demo #2</strong> by <strong>everything.</strong> — Smart E-Commerce &amp; Inventory Hub
+      </span>
+      <div class="ribbon-actions">
+        <div class="view-switcher" role="tablist" aria-label="Switch demo mode">
+          <button type="button" class="switch-btn active" data-view="store" data-i18n="tabStore" role="tab" aria-selected="true">
+            Storefront
+          </button>
+          <button type="button" class="switch-btn" data-view="admin" data-i18n="tabAdmin" role="tab" aria-selected="false">
+            Inventory &amp; Orders
+          </button>
+        </div>
+        <button type="button" class="lang-btn" id="langToggle" aria-label="Switch language">العربية</button>
+        <a href="../../index.html#request" class="ribbon-cta" data-i18n="ribbonCta">Get This Store For Your Brand →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Storefront View -->
+  <main id="storeView" class="view-panel active">
+    <header class="store-header">
+      <div class="container store-nav">
+        <div class="store-brand">
+          <span class="store-logo" id="storeInitial">V</span>
+          <div>
+            <strong id="storeName">Velvet &amp; Co.</strong>
+            <span id="storeTagline">Modern Essentials Store</span>
+          </div>
+        </div>
+
+        <div class="store-controls">
+          <div class="preset-switcher" aria-label="Switch store niche">
+            <button type="button" class="preset-btn active" data-preset="fashion" data-i18n="presetFashion">Fashion</button>
+            <button type="button" class="preset-btn" data-preset="tech" data-i18n="presetTech">Electronics</button>
+            <button type="button" class="preset-btn" data-preset="coffee" data-i18n="presetCoffee">Coffee</button>
+          </div>
+          <button type="button" class="cart-trigger" id="openCartBtn">
+            <span data-i18n="cartBtn">Cart</span>
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="store-hero">
+      <div class="container hero-banner">
+        <div>
+          <span class="promo-pill" data-i18n="promoPill">Use code START10 for 10% off</span>
+          <h1 id="heroHeadline">Curated Essentials, Delivered Fast.</h1>
+          <p id="heroSub">Instant stock sync, promo codes, and seamless WhatsApp order confirmation.</p>
+        </div>
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="Search products..." />
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-section">
+      <div class="container">
+        <div class="catalog-bar">
+          <div class="cat-tabs" id="catTabs">
+            <button type="button" class="cat-btn active" data-cat="all" data-i18n="catAll">All Products</button>
+            <button type="button" class="cat-btn" data-cat="featured" data-i18n="catFeatured">Featured</button>
+            <button type="button" class="cat-btn" data-cat="new" data-i18n="catNew">New Arrivals</button>
+          </div>
+          <span class="result-count" id="resultCount"></span>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Inventory & Orders Admin View -->
+  <main id="adminView" class="view-panel">
+    <div class="container admin-shell">
+      <div class="admin-top">
+        <div>
+          <span class="admin-kicker" data-i18n="adminKicker">Store Operations</span>
+          <h1 data-i18n="adminTitle">Live Inventory &amp; Orders</h1>
+        </div>
+        <div class="admin-actions">
+          <button type="button" class="btn-secondary" id="resetDemoBtn" data-i18n="resetBtn">Reset Demo Data</button>
+          <button type="button" class="btn-accent" id="goToStoreBtn" data-i18n="backToStoreBtn">← Back to Store</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span data-i18n="kpiOrdersLabel">Total Orders</span>
+          <strong id="kpiOrders">0</strong>
+          <small data-i18n="kpiOrdersSub">Placed in store</small>
+        </div>
+        <div class="kpi-card kpi-highlight">
+          <span data-i18n="kpiRevLabel">Store Revenue</span>
+          <strong id="kpiRevenue">$0</strong>
+          <small data-i18n="kpiRevSub">After discounts</small>
+        </div>
+        <div class="kpi-card">
+          <span data-i18n="kpiLowStockLabel">Low Stock Alerts</span>
+          <strong id="kpiLowStock">0</strong>
+          <small data-i18n="kpiLowStockSub">Items ≤ 4 units</small>
+        </div>
+        <div class="kpi-card">
+          <span data-i18n="kpiUnitsLabel">Units in Stock</span>
+          <strong id="kpiUnits">0</strong>
+          <small data-i18n="kpiUnitsSub">Across all products</small>
+        </div>
+      </div>
+
+      <div class="admin-panels">
+        <div class="table-card">
+          <h2 data-i18n="ordersTitle">Recent Orders</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thCustomer">Customer</th>
+                  <th data-i18n="thItems">Items</th>
+                  <th data-i18n="thTotal">Total</th>
+                  <th data-i18n="thStatus">Status</th>
+                  <th data-i18n="thActions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="card-bar">
+            <h2 data-i18n="inventoryTitle" style="margin:0;">Live Inventory</h2>
+            <button type="button" class="btn-accent" id="toggleAddProductBtn" data-i18n="addProductBtn">+ Add Product</button>
+          </div>
+
+          <form class="add-product-form" id="addProductForm" style="display:none;">
+            <input type="text" id="newProdName" placeholder="Product Name *" required />
+            <input type="text" id="newProdDesc" placeholder="Short description" />
+            <select id="newProdCat">
+              <option value="featured">Featured</option>
+              <option value="new">New Arrivals</option>
+            </select>
+            <input type="number" id="newProdPrice" placeholder="Price *" min="1" required />
+            <input type="number" id="newProdStock" placeholder="Stock *" min="0" required />
+            <select id="newProdIcon" aria-label="Product icon">
+              <option value="📦">📦 Box</option>
+              <option value="👕">👕 Apparel</option>
+              <option value="👟">👟 Shoes</option>
+              <option value="🎧">🎧 Tech</option>
+              <option value="⌚">⌚ Watch</option>
+              <option value="☕">☕ Coffee</option>
+              <option value="✨">✨ Special</option>
+            </select>
+            <button type="submit" class="btn-accent" data-i18n="saveProductBtn">Save Product</button>
+          </form>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="thProduct">Product</th>
+                  <th data-i18n="thPrice">Price</th>
+                  <th data-i18n="thStock">Stock</th>
+                  <th data-i18n="thRestock">Controls</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer-head">
+      <h2 data-i18n="drawerTitle">Your Cart</h2>
+      <button type="button" class="close-x" id="closeCartBtn" aria-label="Close cart">✕</button>
+    </div>
+
+    <div class="drawer-body" id="cartItems"></div>
+
+    <form class="drawer-footer" id="checkoutForm">
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="Promo code (try START10)" />
+        <button type="button" class="btn-secondary" id="applyPromoBtn" data-i18n="applyBtn">Apply</button>
+      </div>
+
+      <div class="totals-box">
+        <div class="total-line">
+          <span data-i18n="subtotalLabel">Subtotal</span>
+          <strong id="cartSubtotal">$0</strong>
+        </div>
+        <div class="total-line" id="discountLine" style="display:none;color:#10b981;">
+          <span data-i18n="discountLabel">Discount (10%)</span>
+          <strong id="cartDiscount">-$0</strong>
+        </div>
+        <div class="total-line total-final">
+          <span data-i18n="totalLabel">Total</span>
+          <strong id="cartTotal">$0</strong>
+        </div>
+      </div>
+
+      <input type="text" id="buyerName" placeholder="Your Name *" required />
+      <input type="tel" id="buyerPhone" placeholder="WhatsApp / Phone *" required />
+      <button type="submit" class="btn-primary-full" data-i18n="placeOrderBtn">Place Order Now</button>
+    </form>
+  </aside>
+
+  <!-- Order Success Modal -->
+  <div class="modal-backdrop" id="orderModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-labelledby="orderModalTitle">
+      <div class="modal-check">✓</div>
+      <h2 id="orderModalTitle" data-i18n="orderSuccessTitle">Order Confirmed!</h2>
+      <p id="orderModalText"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-accent" id="viewOrdersBtn" data-i18n="viewOrdersBtn">View in Inventory &amp; Orders</button>
+        <button type="button" class="btn-secondary" id="closeOrderModalBtn" data-i18n="closeBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="demo.js"></script>
+</body>
+</html>

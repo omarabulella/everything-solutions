@@ -157,6 +157,48 @@ a {
   gap: 0.75rem;
 }
 
+.lang-toggle {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.8rem;
+  font-family: 'Cairo', 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.lang-toggle:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+html[dir='rtl'] body,
+html[dir='rtl'] h1,
+html[dir='rtl'] h2,
+html[dir='rtl'] h3 {
+  font-family: 'Cairo', 'Inter', sans-serif;
+}
+
+html[dir='rtl'] .cap-item {
+  text-align: right;
+}
+
+html[dir='rtl'] .service-list li {
+  padding-left: 0;
+  padding-right: 1.35rem;
+}
+
+html[dir='rtl'] .service-list li::before {
+  left: auto;
+  right: 0;
+}
+
+html[dir='rtl'] .blueprint-cta {
+  text-align: right;
+}
+
 .menu-toggle {
   display: none;
   flex-direction: column;

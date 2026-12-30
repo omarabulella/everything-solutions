@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaCare Clinic — Smart Booking &amp; Operations Demo | everything.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Everything Demo Banner -->
+  <div class="demo-ribbon">
+    <div class="container ribbon-inner">
+      <span id="ribbonLabel">
+        <strong>Live Demo #1</strong> by <strong>everything.</strong> — Smart Booking &amp; Operations System
+      </span>
+      <div class="ribbon-actions">
+        <div class="view-switcher" role="tablist" aria-label="Switch demo mode">
+          <button type="button" class="switch-btn active" data-view="client" data-i18n="tabClient" role="tab" aria-selected="true">
+            Client Booking View
+          </button>
+          <button type="button" class="switch-btn" data-view="admin" data-i18n="tabAdmin" role="tab" aria-selected="false">
+            Owner Dashboard
+          </button>
+        </div>
+        <button type="button" class="lang-btn" id="langToggle" aria-label="Switch language">العربية</button>
+        <a href="../../index.html#request" class="ribbon-cta" data-i18n="ribbonCta">Get This For Your Business →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Client Booking View -->
+  <main id="clientView" class="view-panel active">
+    <header class="clinic-header">
+      <div class="container clinic-nav">
+        <div class="clinic-brand">
+          <span class="clinic-logo" id="brandInitial">N</span>
+          <div>
+            <strong id="brandName">NovaCare Studio</strong>
+            <span id="brandTagline">Smart Appointments &amp; Care</span>
+          </div>
+        </div>
+        <div class="clinic-meta">
+          <div class="industry-switcher" id="industrySwitcher" aria-label="Switch industry preset">
+            <button type="button" class="ind-btn active" data-industry="clinic" data-i18n="indClinic">Clinic</button>
+            <button type="button" class="ind-btn" data-industry="salon" data-i18n="indSalon">Salon</button>
+            <button type="button" class="ind-btn" data-industry="consulting" data-i18n="indConsulting">Consulting</button>
+          </div>
+          <span class="open-pill"><span class="dot"></span> <span data-i18n="openPill">Open Today • Instant Confirmation</span></span>
+        </div>
+      </div>
+    </header>
+
+    <section class="booking-shell">
+      <div class="container booking-grid">
+        <!-- Left: Booking Steps -->
+        <div class="booking-card">
+          <div class="card-head">
+            <h1 data-i18n="bookTitle">Book Your Appointment</h1>
+            <p data-i18n="bookSubtitle">Select a service, specialist, and available time slot in under 30 seconds.</p>
+          </div>
+
+          <form id="bookingForm">
+            <!-- Step 1: Service -->
+            <div class="step-block">
+              <label class="step-label" data-i18n="step1">1. Choose a Service</label>
+              <div class="service-options" id="serviceOptions"></div>
+            </div>
+
+            <!-- Step 2: Specialist -->
+            <div class="step-block">
+              <label class="step-label" data-i18n="step2">2. Select Specialist</label>
+              <div class="staff-options" id="staffOptions"></div>
+            </div>
+
+            <!-- Step 3: Date & Time -->
+            <div class="step-block">
+              <label class="step-label" data-i18n="step3">3. Pick Date &amp; Time</label>
+              <div class="quick-dates" id="quickDates">
+                <button type="button" class="qdate-btn active" data-offset="0" data-i18n="dateToday">Today</button>
+                <button type="button" class="qdate-btn" data-offset="1" data-i18n="dateTomorrow">Tomorrow</button>
+                <input type="date" id="bookingDate" class="qdate-input" aria-label="Custom date" required />
+              </div>
+              <div class="field" style="margin-top:0.75rem;">
+                <label data-i18n="slotsLabel">Available Slots</label>
+                <div class="slot-grid" id="slotGrid"></div>
+              </div>
+            </div>
+
+            <!-- Step 4: Client Info -->
+            <div class="step-block">
+              <label class="step-label" data-i18n="step4">4. Your Details</label>
+              <div class="info-row">
+                <div class="field">
+                  <label for="customerName" data-i18n="nameLabel">Full Name *</label>
+                  <input type="text" id="customerName" placeholder="e.g. Layla Hassan" required />
+                </div>
+                <div class="field">
+                  <label for="customerPhone" data-i18n="phoneLabel">WhatsApp / Phone *</label>
+                  <input type="tel" id="customerPhone" placeholder="e.g. +20 100 555 0192" required />
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary-full" data-i18n="confirmBtn">Confirm Appointment</button>
+          </form>
+        </div>
+
+        <!-- Right: Live Summary -->
+        <aside class="summary-card">
+          <h3 data-i18n="summaryTitle">Booking Summary</h3>
+          <div class="summary-rows">
+            <div class="summary-row">
+              <span data-i18n="sumBizLabel">Business</span>
+              <strong id="sumBusiness">NovaCare Studio</strong>
+            </div>
+            <div class="summary-row">
+              <span data-i18n="sumSvcLabel">Service</span>
+              <strong id="sumService">—</strong>
+            </div>
+            <div class="summary-row">
+              <span data-i18n="sumStaffLabel">Specialist</span>
+              <strong id="sumStaff">—</strong>
+            </div>
+            <div class="summary-row">
+              <span data-i18n="sumDtLabel">Date &amp; Time</span>
+              <strong id="sumDateTime">—</strong>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-row summary-total">
+              <span data-i18n="sumTotalLabel">Total</span>
+              <strong id="sumPrice">$0</strong>
+            </div>
+          </div>
+
+          <div class="summary-tip">
+            <strong data-i18n="tipTitle">Try the Owner Dashboard!</strong>
+            <p data-i18n="tipDesc">
+              Submit a booking here, then click <strong>Owner Dashboard</strong> in the top bar to see it appear live in
+              operations.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Owner / Admin Dashboard View -->
+  <main id="adminView" class="view-panel">
+    <div class="container admin-shell">
+      <div class="admin-top">
+        <div>
+          <span class="admin-kicker" data-i18n="adminKicker">Operations Portal</span>
+          <h1 data-i18n="adminTitle">Today's Schedule &amp; Revenue</h1>
+        </div>
+        <div class="admin-actions">
+          <button type="button" class="btn-secondary" id="resetDemoBtn" data-i18n="resetBtn">Reset Demo Data</button>
+          <button type="button" class="btn-accent" id="goToClientBtn" data-i18n="newBookingBtn">+ New Booking</button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span data-i18n="kpiTotalLabel">Total Bookings</span>
+          <strong id="kpiTotal">0</strong>
+          <small data-i18n="kpiTotalSub">Active in system</small>
+        </div>
+        <div class="kpi-card">
+          <span data-i18n="kpiConfirmedLabel">Confirmed</span>
+          <strong id="kpiConfirmed">0</strong>
+          <small data-i18n="kpiConfirmedSub">Ready to serve</small>
+        </div>
+        <div class="kpi-card">
+          <span data-i18n="kpiPendingLabel">Pending Review</span>
+          <strong id="kpiPending">0</strong>
+          <small data-i18n="kpiPendingSub">Needs confirmation</small>
+        </div>
+        <div class="kpi-card kpi-highlight">
+          <span data-i18n="kpiRevLabel">Projected Revenue</span>
+          <strong id="kpiRevenue">$0</strong>
+          <small data-i18n="kpiRevSub">From non-cancelled bookings</small>
+        </div>
+      </div>
+
+      <!-- Bookings Table -->
+      <div class="table-card">
+        <div class="table-head">
+          <h2 data-i18n="tableTitle">Appointments</h2>
+          <div class="status-filters">
+            <button type="button" class="status-tab active" data-status="all" data-i18n="filterAll">All</button>
+            <button type="button" class="status-tab" data-status="Confirmed" data-i18n="filterConfirmed">Confirmed</button>
+            <button type="button" class="status-tab" data-status="Pending" data-i18n="filterPending">Pending</button>
+            <button type="button" class="status-tab" data-status="Completed" data-i18n="filterCompleted">Completed</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="thClient">Client</th>
+                <th data-i18n="thService">Service</th>
+                <th data-i18n="thStaff">Specialist</th>
+                <th data-i18n="thDate">Date &amp; Time</th>
+                <th data-i18n="thPrice">Price</th>
+                <th data-i18n="thStatus">Status</th>
+                <th data-i18n="thActions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop" id="confirmModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-labelledby="modalTitle">
+      <div class="modal-check">✓</div>
+      <h2 id="modalTitle" data-i18n="modalTitle">Appointment Booked!</h2>
+      <p id="modalSummaryText"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-accent" id="viewInAdminBtn" data-i18n="modalAdminBtn">View in Owner Dashboard</button>
+        <button type="button" class="btn-secondary" id="closeModalBtn" data-i18n="modalCloseBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="demo.js"></script>
+</body>
+</html>

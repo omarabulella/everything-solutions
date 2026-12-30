@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>24/7 AI Receptionist &amp; Lead Agent Demo | everything.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Everything Demo Ribbon -->
+  <div class="demo-ribbon">
+    <div class="container ribbon-inner">
+      <span id="ribbonLabel">
+        <strong>Live Demo #3</strong> by <strong>everything.</strong> — 24/7 AI Receptionist &amp; Lead Agent
+      </span>
+      <div class="ribbon-actions">
+        <div class="preset-switcher" aria-label="Switch AI business preset">
+          <button type="button" class="preset-btn active" data-preset="clinic" data-i18n="presetClinic">Clinic</button>
+          <button type="button" class="preset-btn" data-preset="store" data-i18n="presetStore">Store</button>
+          <button type="button" class="preset-btn" data-preset="realestate" data-i18n="presetRealEstate">Real Estate</button>
+        </div>
+        <button type="button" class="lang-btn" id="langToggle" aria-label="Switch language">العربية</button>
+        <a href="../../index.html#request" class="ribbon-cta" data-i18n="ribbonCta">Get This AI For Your Business →</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="ai-shell">
+    <div class="container ai-grid">
+      <!-- Left: Interactive AI Chat Simulator -->
+      <section class="chat-panel" aria-label="AI Receptionist Chat">
+        <div class="chat-head">
+          <div class="bot-identity">
+            <div class="bot-avatar">AI</div>
+            <div>
+              <strong id="botName">NovaCare AI Assistant</strong>
+              <span class="bot-status"><span class="dot"></span> <span data-i18n="botOnline">Online 24/7 • Replies in &lt;1s</span></span>
+            </div>
+          </div>
+          <button type="button" class="clear-btn" id="resetChatBtn" data-i18n="resetChat">Reset Chat</button>
+        </div>
+
+        <div class="chat-messages" id="chatMessages"></div>
+
+        <div class="quick-replies" id="quickReplies"></div>
+
+        <form class="chat-input-row" id="chatForm">
+          <input type="text" id="chatInput" placeholder="Ask about pricing, hours, or book..." autocomplete="off" required />
+          <button type="submit" class="send-btn" data-i18n="sendBtn">Send</button>
+        </form>
+      </section>
+
+      <!-- Right: Live AI Brain & Captured Leads -->
+      <aside class="brain-panel">
+        <div class="brain-card">
+          <div class="card-head-row">
+            <div>
+              <span class="kicker" data-i18n="kbKicker">Live AI Training</span>
+              <h2 data-i18n="kbTitle">Business Knowledge Base</h2>
+            </div>
+          </div>
+          <p class="hint-text" data-i18n="kbHint">
+            Add a custom FAQ below, then ask the AI about it in the chat — it learns instantly!
+          </p>
+
+          <form class="kb-form" id="kbForm">
+            <input type="text" id="kbKeyword" placeholder="Topic / Keyword (e.g. parking, visa)" required />
+            <input type="text" id="kbAnswer" placeholder="AI Answer (e.g. Free valet parking available)" required />
+            <button type="submit" class="btn-accent" data-i18n="addRuleBtn">+ Teach AI</button>
+          </form>
+
+          <div class="kb-list" id="kbList"></div>
+        </div>
+
+        <div class="brain-card">
+          <div class="card-head-row">
+            <div>
+              <span class="kicker" data-i18n="leadsKicker">Auto-Qualification</span>
+              <h2 data-i18n="leadsTitle">Captured Leads</h2>
+            </div>
+            <span class="lead-badge" id="leadCount">0</span>
+          </div>
+          <div class="leads-list" id="leadsList"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="demo.js"></script>
+</body>
+</html>

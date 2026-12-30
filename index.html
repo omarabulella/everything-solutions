@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -30,15 +30,16 @@
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Primary">
-        <a href="#services">Services</a>
-        <a href="#blueprints">What We Build</a>
-        <a href="#process">Process</a>
-        <a href="#request">Free Demo</a>
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#blueprints" data-i18n="navBlueprints">What We Build</a>
+        <a href="#process" data-i18n="navProcess">Process</a>
+        <a href="#request" data-i18n="navDemo">Free Demo</a>
       </nav>
 
       <div class="nav-actions">
+        <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch language">العربية</button>
         <a href="#request" class="btn btn-primary btn-sm">
-          <span>Request Free Demo</span>
+          <span data-i18n="navCta">Request Free Demo</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 12h14" />
             <path d="m12 5 7 7-7 7" />
@@ -348,14 +349,19 @@
               Complete web system for clinics, salons, or service businesses with online scheduling, client history,
               automated reminders, and revenue dashboard.
             </p>
-            <button
-              type="button"
-              class="blueprint-cta"
-              data-select-service="Website System"
-              data-prefill-note="Interested in a Smart Booking & Operations Portal."
-            >
-              Request a free demo →
-            </button>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+              <a href="demos/booking-system/index.html" class="blueprint-cta" style="color:#6ee7b7;">
+                Try Live Demo ↗
+              </a>
+              <button
+                type="button"
+                class="blueprint-cta"
+                data-select-service="Website System"
+                data-prefill-note="Interested in a Smart Booking & Operations Portal."
+              >
+                Request a free demo →
+              </button>
+            </div>
           </article>
 
           <article class="blueprint-card" data-category="ai">
@@ -368,14 +374,19 @@
               An AI assistant trained on your services, pricing, and FAQs that answers customer questions instantly,
               qualifies leads, and hands off hot prospects to you.
             </p>
-            <button
-              type="button"
-              class="blueprint-cta"
-              data-select-service="AI Solution"
-              data-prefill-note="Interested in a 24/7 WhatsApp & Web AI Receptionist."
-            >
-              Request a free demo →
-            </button>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+              <a href="demos/ai-agent/index.html" class="blueprint-cta" style="color:#6ee7b7;">
+                Try Live Demo ↗
+              </a>
+              <button
+                type="button"
+                class="blueprint-cta"
+                data-select-service="AI Solution"
+                data-prefill-note="Interested in a 24/7 WhatsApp & Web AI Receptionist."
+              >
+                Request a free demo →
+              </button>
+            </div>
           </article>
 
           <article class="blueprint-card" data-category="mobile">
@@ -428,14 +439,19 @@
               High-speed online storefront connected to real-time stock tracking, WhatsApp order confirmations, and
               multi-payment support.
             </p>
-            <button
-              type="button"
-              class="blueprint-cta"
-              data-select-service="Website System"
-              data-prefill-note="Interested in a Custom E-Commerce & Inventory Hub."
-            >
-              Request a free demo →
-            </button>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+              <a href="demos/ecommerce/index.html" class="blueprint-cta" style="color:#6ee7b7;">
+                Try Live Demo ↗
+              </a>
+              <button
+                type="button"
+                class="blueprint-cta"
+                data-select-service="Website System"
+                data-prefill-note="Interested in a Custom E-Commerce & Inventory Hub."
+              >
+                Request a free demo →
+              </button>
+            </div>
           </article>
 
           <article class="blueprint-card" data-category="ai">
