@@ -1138,11 +1138,28 @@ html[dir='rtl'] .blueprint-cta {
   }
 }
 
+.nav-actions .btn-primary {
+  white-space: nowrap;
+}
+
 @media (max-width: 720px) {
+  .nav-inner {
+    height: 64px;
+    gap: 0.5rem;
+  }
+
+  .brand {
+    font-size: 1.15rem;
+  }
+
+  .nav-actions .btn-primary {
+    display: none;
+  }
+
   .nav-links {
     display: none;
     position: absolute;
-    top: 72px;
+    top: 64px;
     left: 0;
     right: 0;
     flex-direction: column;
