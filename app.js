@@ -35,11 +35,14 @@ const I18N = {
     navProcess: 'Process',
     navDemo: 'Free Demo',
     navCta: 'Request Free Demo',
-    heroBadge: 'Free Interactive Demo • Fast Delivery',
-    heroTitle: 'We Build <span class="gradient-text">Everything</span> Your Business Needs to Launch &amp; Scale.',
-    heroSub: 'From custom <strong>website systems</strong> and <strong>mobile apps</strong> to high-converting <strong>digital portfolios</strong> and <strong>AI-powered automation</strong> — see a <strong>free custom demo</strong> before you commit.',
+    heroBadge: 'Anything & Everything • أي حاجة وكل حاجة',
+    heroTitle: 'We Build <span class="gradient-text">Anything &amp; Everything</span> Your Business Needs to Scale.',
+    heroSub: 'From custom <strong>website systems</strong> and <strong>mobile apps</strong> to high-converting <strong>digital portfolios</strong> and <strong>AI-powered automation</strong> — try our live demos and request your <strong>free custom demo</strong> before you commit.',
     heroPrimaryCta: 'Request a Free Demo',
     heroSecondaryCta: 'Explore Services',
+    demosKicker: 'Interactive Showcase',
+    demosTitle: 'Try Our Live Demos Right Now',
+    demosSub: 'Click any live product below to test both the Customer & Admin experience.',
     showcaseFooter: 'Click any pillar above to request a free demo on WhatsApp',
     servicesKicker: 'Our Services',
     servicesTitle: 'One Partner for <span class="gradient-text">Everything</span> Digital',
@@ -76,11 +79,14 @@ const I18N = {
     navProcess: 'آلية العمل',
     navDemo: 'ديمو مجاني',
     navCta: 'اطلب ديمو مجاني',
-    heroBadge: 'نموذج تفاعلي مجاني • تنفيذ سريع',
-    heroTitle: 'نبني <span class="gradient-text">كل شيء</span> يحتاجه عملك للانطلاق والنمو.',
-    heroSub: 'من <strong>أنظمة المواقع</strong> و<strong>تطبيقات الموبايل</strong> إلى <strong>البورتفوليو الرقمي</strong> و<strong>حلول الذكاء الاصطناعي</strong> — شاهد <strong>نموذجاً مجانياً مخصصاً</strong> قبل أي التزام.',
+    heroBadge: 'أي حاجة وكل حاجة • Anything & Everything',
+    heroTitle: 'نبني <span class="gradient-text">أي حاجة وكل حاجة</span> يحتاجها عملك للانطلاق والنمو.',
+    heroSub: 'من <strong>أنظمة المواقع</strong> و<strong>تطبيقات الموبايل</strong> إلى <strong>البورتفوليو الرقمي</strong> و<strong>حلول الذكاء الاصطناعي</strong> — جرّب نماذجنا الحية واطلب <strong>ديمو مجاني مخصص</strong> قبل أي التزام.',
     heroPrimaryCta: 'اطلب ديمو مجاني الآن',
     heroSecondaryCta: 'استكشف الخدمات',
+    demosKicker: 'نماذج تفاعلية حية',
+    demosTitle: 'جرّب أنظمتنا الحية الآن',
+    demosSub: 'اضغط على أي نموذج بالأسفل لتجربة واجهة العميل ولوحة تحكم الإدارة معاً.',
     showcaseFooter: 'اضغط على أي خدمة أعلاه لطلب ديمو مجاني عبر واتساب',
     servicesKicker: 'خدماتنا',
     servicesTitle: 'شريك واحد لـ <span class="gradient-text">كل ما هو</span> رقمي',
@@ -194,6 +200,24 @@ function applyLanguage() {
     : ['All Solutions', 'Website Systems', 'Mobile Apps', 'Digital Portfolios', 'AI Solutions'];
   document.querySelectorAll('.filter-btn').forEach((btn, i) => {
     if (filterLabels[i]) btn.textContent = filterLabels[i];
+  });
+
+  const demoTilesCopy = currentLang === 'ar'
+    ? [
+        ['نظام الحجوزات والعمليات الذكي', 'نماذج عيادة وصالون واستشارات مع مواعيد لحظية ولوحة تحكم المالك.'],
+        ['المتجر الإلكتروني وإدارة المخزون', 'واجهة متجر، أكواد خصم، خصم تلقائي للمخزون، وإدارة كاملة للمنتجات.'],
+        ['موظف استقبال ذكي 24/7 وصائد عملاء', 'علّم الذكاء الاصطناعي أسئلة نشاطك وشاهده يسجل العملاء المهتمين تلقائياً.'],
+      ]
+    : [
+        ['Smart Booking & Operations', 'Clinic, Salon & Consulting presets with live slots and Owner Dashboard.'],
+        ['E-Commerce & Inventory Hub', 'Storefront, cart promos, live stock deduction, and full product management.'],
+        ['24/7 AI Receptionist & Leads', 'Train the AI live with custom FAQs and watch it qualify leads automatically.'],
+      ];
+  document.querySelectorAll('.demo-tile').forEach((tile, i) => {
+    if (demoTilesCopy[i]) {
+      tile.querySelector('h3').textContent = demoTilesCopy[i][0];
+      tile.querySelector('p').textContent = demoTilesCopy[i][1];
+    }
   });
 
   const svcBtnLabels = currentLang === 'ar'
