@@ -20,9 +20,14 @@ const INDUSTRY_PRESETS = {
       { id: 'vip', name: { en: 'VIP Complete Checkup', ar: 'فحص شامل VIP' }, duration: { en: '90 min', ar: '90 دقيقة' }, price: 150 },
     ],
     staff: [
-      { id: 'karim', en: 'Dr. Karim', ar: 'د. كريم' },
-      { id: 'nadia', en: 'Dr. Nadia', ar: 'د. نادية' },
-      { id: 'omar', en: 'Dr. Omar', ar: 'د. عمر' },
+      { id: 'karim', en: 'Dr. Karim', ar: 'د. كريم', role: { en: 'Lead Specialist • ★ 4.9', ar: 'أخصائي أول • ★ 4.9' }, photo: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=200&q=80' },
+      { id: 'nadia', en: 'Dr. Nadia', ar: 'د. نادية', role: { en: 'Consultant • ★ 5.0', ar: 'استشاري • ★ 5.0' }, photo: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=200&q=80' },
+      { id: 'omar', en: 'Dr. Omar', ar: 'د. عمر', role: { en: 'Senior Care • ★ 4.8', ar: 'طبيب أول • ★ 4.8' }, photo: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=200&q=80' },
+    ],
+    reviews: [
+      { author: 'Mona R.', text: { en: 'Booked online in 20 seconds and walked straight into my appointment without waiting.', ar: 'حجزت أونلاين في 20 ثانية ودخلت في موعدي مباشرة بدون أي انتظار.' } },
+      { author: 'Tarek H.', text: { en: 'Dr. Karim explained everything clearly. Instant WhatsApp confirmation was super helpful.', ar: 'د. كريم شرح كل شيء بوضوح، والتأكيد الفوري كان ممتازاً.' } },
+      { author: 'Lina S.', text: { en: 'Cleanest clinic experience in town—easy rescheduling when my meeting ran late.', ar: 'أفضل تجربة عيادة، وسهولة تعديل الموعد كانت رائعة جداً.' } },
     ],
   },
   salon: {
@@ -43,9 +48,14 @@ const INDUSTRY_PRESETS = {
       { id: 'bridal', name: { en: 'VIP Glam Package', ar: 'باقة التألق VIP' }, duration: { en: '120 min', ar: '120 دقيقة' }, price: 220 },
     ],
     staff: [
-      { id: 'salma', en: 'Salma (Lead)', ar: 'سلمى (خبيرة)' },
-      { id: 'hana', en: 'Hana (Skin)', ar: 'هنا (بشرة)' },
-      { id: 'mariam', en: 'Mariam (Spa)', ar: 'مريم (سبا)' },
+      { id: 'salma', en: 'Salma', ar: 'سلمى', role: { en: 'Creative Director • ★ 5.0', ar: 'مديرة التجميل • ★ 5.0' }, photo: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80' },
+      { id: 'hana', en: 'Hana', ar: 'هنا', role: { en: 'Skin Expert • ★ 4.9', ar: 'خبيرة بشرة • ★ 4.9' }, photo: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80' },
+      { id: 'mariam', en: 'Mariam', ar: 'مريم', role: { en: 'Spa Therapist • ★ 4.9', ar: 'أخصائية سبا • ★ 4.9' }, photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80' },
+    ],
+    reviews: [
+      { author: 'Nour A.', text: { en: 'Loved picking my exact stylist and time slot without calling the front desk.', ar: 'أحببت اختيار الخبيرة والموعد بنفسي بدون الحاجة للاتصال.' } },
+      { author: 'Dina K.', text: { en: 'HydraFacial with Hana was unreal—studio atmosphere is pure luxury.', ar: 'جلسة الهيدرافيشل مع هنا كانت مذهلة والمكان راقٍ جداً.' } },
+      { author: 'Yara M.', text: { en: 'My go-to studio every month. Zero waiting time.', ar: 'مكاني المفضل كل شهر، بدون أي تأخير في المواعيد.' } },
     ],
   },
   consulting: {
@@ -66,9 +76,14 @@ const INDUSTRY_PRESETS = {
       { id: 'retainer', name: { en: 'Executive Advisory Day', ar: 'يوم استشارات تنفيذي' }, duration: { en: '3 hrs', ar: '3 ساعات' }, price: 450 },
     ],
     staff: [
-      { id: 'tarek', en: 'Tarek (Managing)', ar: 'طارق (شريك)' },
-      { id: 'nour', en: 'Nour (AI Lead)', ar: 'نور (خبيرة AI)' },
-      { id: 'amr', en: 'Amr (Growth)', ar: 'عمرو (نمو)' },
+      { id: 'tarek', en: 'Tarek', ar: 'طارق', role: { en: 'Managing Partner • ★ 5.0', ar: 'شريك إداري • ★ 5.0' }, photo: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80' },
+      { id: 'nour', en: 'Nour', ar: 'نور', role: { en: 'AI & Tech Lead • ★ 4.9', ar: 'خبيرة تقنية • ★ 4.9' }, photo: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=200&q=80' },
+      { id: 'amr', en: 'Amr', ar: 'عمرو', role: { en: 'Growth Advisor • ★ 4.9', ar: 'مستشار نمو • ★ 4.9' }, photo: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80' },
+    ],
+    reviews: [
+      { author: 'Sherif N.', text: { en: 'One 60-minute Tech Audit saved our startup 3 months of wasted engineering.', ar: 'جلسة تقييم واحدة وفرت على شركتنا 3 شهور من العمل.' } },
+      { author: 'Heba G.', text: { en: 'Clear roadmap, transparent pricing, and super easy scheduling.', ar: 'خطة واضحة وأسعار شفافة وحجز سلس جداً.' } },
+      { author: 'Ziad W.', text: { en: 'Best advisory investment we made this quarter.', ar: 'أفضل استثمار استشاري قمنا به هذا الربع.' } },
     ],
   },
 };
@@ -143,6 +158,16 @@ const I18N = {
     actComplete: 'Complete',
     actCancel: 'Cancel',
     nextLangLabel: 'العربية',
+    tr1Title: 'Instant Confirmation',
+    tr1Sub: 'No waiting for callbacks',
+    tr2Title: 'Verified Specialists',
+    tr2Sub: 'Top-rated professionals',
+    tr3Title: 'Flexible Rescheduling',
+    tr3Sub: 'Free up to 12h before',
+    tr4Title: 'Transparent Pricing',
+    tr4Sub: 'Zero hidden fees',
+    revKicker: 'Client Feedback',
+    revTitle: 'Trusted by Hundreds of Returning Clients',
   },
   ar: {
     ribbonHtml: '<strong>نموذج حي #1</strong> من <strong>everything.</strong> — بدّل المجال بنقرة واحدة!',
@@ -211,6 +236,16 @@ const I18N = {
     actComplete: 'إتمام',
     actCancel: 'إلغاء',
     nextLangLabel: 'English',
+    tr1Title: 'تأكيد فوري',
+    tr1Sub: 'بدون انتظار مكالمات',
+    tr2Title: 'خبراء معتمدون',
+    tr2Sub: 'أعلى تقييمات العملاء',
+    tr3Title: 'تعديل مرن للموعد',
+    tr3Sub: 'مجاناً قبل 12 ساعة',
+    tr4Title: 'أسعار شفافة',
+    tr4Sub: 'بدون أي رسوم خفية',
+    revKicker: 'آراء العملاء',
+    revTitle: 'موثوق من مئات العملاء الدائمين',
   },
 };
 
@@ -386,6 +421,7 @@ function applyLanguage() {
 
   renderServices();
   renderStaff();
+  renderReviews();
   renderSlots();
   updateSummary();
   if (adminView.classList.contains('active')) renderAdmin();
@@ -439,15 +475,21 @@ function renderServices() {
   });
 }
 
-// Render Staff
+// Render Staff Cards with Photos
 function renderStaff() {
   const container = document.getElementById('staffOptions');
   container.innerHTML = '';
   preset.staff.forEach((person) => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = `staff-pill ${selectedStaff.id === person.id ? 'selected' : ''}`;
-    btn.textContent = person[currentLang];
+    btn.className = `staff-card ${selectedStaff.id === person.id ? 'selected' : ''}`;
+    btn.innerHTML = `
+      <img src="${person.photo}" alt="${person[currentLang]}" class="staff-avatar" loading="lazy" />
+      <div class="staff-meta">
+        <strong>${person[currentLang]}</strong>
+        <span>${person.role[currentLang]}</span>
+      </div>
+    `;
     btn.addEventListener('click', () => {
       selectedStaff = person;
       renderStaff();
@@ -456,6 +498,22 @@ function renderStaff() {
     });
     container.appendChild(btn);
   });
+}
+
+// Render Reviews
+function renderReviews() {
+  const grid = document.getElementById('reviewsGrid');
+  if (!grid || !preset.reviews) return;
+  grid.innerHTML = preset.reviews
+    .map(
+      (r) => `
+      <article class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p>"${r.text[currentLang]}"</p>
+        <small>— ${r.author}</small>
+      </article>`
+    )
+    .join('');
 }
 
 // Render Time Slots
