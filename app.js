@@ -44,6 +44,7 @@ const I18N = {
     demosTitle: 'Try Our Live Demos Right Now',
     demosSub: 'Click any live product below to test both the Customer & Admin experience.',
     showcaseFooter: 'Click any pillar above to request a free demo on WhatsApp',
+    showcaseTag: 'everything. • select a service',
     servicesKicker: 'Our Services',
     servicesTitle: 'One Partner for <span class="gradient-text">Everything</span> Digital',
     servicesSub: 'Whether you need a complete business platform, a mobile app for your customers, a standout portfolio, or intelligent AI workflows — we handle design, development, and launch.',
@@ -88,6 +89,7 @@ const I18N = {
     demosTitle: 'جرّب أنظمتنا الحية الآن',
     demosSub: 'اضغط على أي نموذج بالأسفل لتجربة واجهة العميل ولوحة تحكم الإدارة معاً.',
     showcaseFooter: 'اضغط على أي خدمة أعلاه لطلب ديمو مجاني عبر واتساب',
+    showcaseTag: 'everything. • اختر خدمة',
     servicesKicker: 'خدماتنا',
     servicesTitle: 'شريك واحد لـ <span class="gradient-text">كل ما هو</span> رقمي',
     servicesSub: 'سواء كنت تحتاج منصة عمل متكاملة، تطبيق موبايل لعملائك، بورتفوليو احترافي، أو أتمتة بالذكاء الاصطناعي — نتولى التصميم والتطوير والإطلاق.',
@@ -145,6 +147,7 @@ function applyLanguage() {
   setText('.hero-cta .btn-primary span', t.heroPrimaryCta);
   setText('.hero-cta .btn-ghost', t.heroSecondaryCta);
   setText('.showcase-footer span', t.showcaseFooter);
+  setText('.showcase-tag', t.showcaseTag);
 
   setText('#services .section-kicker', t.servicesKicker);
   setHtml('#services .section-header h2', t.servicesTitle);
@@ -224,8 +227,185 @@ function applyLanguage() {
   const svcBtnLabels = currentLang === 'ar'
     ? ['اطلب ديمو نظام موقع', 'اطلب ديمو تطبيق موبايل', 'اطلب ديمو بورتفوليو', 'اطلب ديمو ذكاء اصطناعي']
     : ['Request Free Web Demo', 'Request Free App Demo', 'Request Free Portfolio Demo', 'Request Free AI Demo'];
-  document.querySelectorAll('.service-card button').forEach((btn, i) => {
-    if (svcBtnLabels[i]) btn.textContent = svcBtnLabels[i];
+
+  const heroMetricsCopy = currentLang === 'ar'
+    ? [
+        ['4 ركائز أساسية', 'مواقع، موبايل، بورتفوليو وذكاء اصطناعي'],
+        ['واتساب مباشر', 'بدون نماذج بطيئة أو انتظار'],
+        ['100% مخصص', 'مصمم خصيصاً لطريقة عملك'],
+      ]
+    : [
+        ['4 Core Pillars', 'Web, Mobile, Portfolio & AI'],
+        ['Direct WhatsApp', 'No slow forms or ticket queues'],
+        ['100% Custom', 'Tailored to your workflow'],
+      ];
+  document.querySelectorAll('.hero-metrics .metric').forEach((m, i) => {
+    if (heroMetricsCopy[i]) {
+      m.querySelector('strong').textContent = heroMetricsCopy[i][0];
+      m.querySelector('span').textContent = heroMetricsCopy[i][1];
+    }
+  });
+
+  const serviceCardsCopy = currentLang === 'ar'
+    ? [
+        {
+          tag: 'هندسة الويب',
+          title: 'أنظمة المواقع',
+          desc: 'تطبيقات ويب وأنظمة تشغيل متكاملة مصممة للسرعة والأمان وسير العمل الحقيقي.',
+          items: [
+            'لوحات تحكم، أنظمة CRM وإدارة مخزون',
+            'متاجر إلكترونية ومنصات حجز أونلاين',
+            'إطلاق SaaS MVP مع تسجيل دخول ودفع وتحليلات',
+            'مواقع شركات سريعة ومهيأة لمحركات البحث',
+          ],
+        },
+        {
+          tag: 'iOS و Android',
+          title: 'تطبيقات الموبايل',
+          desc: 'تطبيقات موبايل سلسة وسهلة الاستخدام تضع خدماتك في يد عملائك على الآيفون والأندرويد.',
+          items: [
+            'تطوير مشترك لأنظمة iOS و Android',
+            'تطبيقات الطلبات والتوصيل والحجوزات',
+            'إشعارات فورية وتتبع مباشر للطلبات',
+            'دعم النشر على App Store و Google Play',
+          ],
+        },
+        {
+          tag: 'الهوية والحضور',
+          title: 'البورتفوليو الرقمي',
+          desc: 'معارض أعمال رقمية احترافية تحوّل الزوار إلى عملاء للمؤسسين والمبدعين والشركات.',
+          items: [
+            'بورتفوليو تفاعلي شخصي وتنفيذي',
+            'واجهات عرض للاستوديوهات والوكالات',
+            'عرض دراسات الحالة والتواصل المباشر عبر واتساب',
+            'تصميم متجاوب للموبايل مع إعداد الاستضافة',
+          ],
+        },
+        {
+          tag: 'الذكاء الاصطناعي والأتمتة',
+          title: 'حلول الذكاء الاصطناعي',
+          desc: 'أنظمة ذكاء اصطناعي عملية توفر ساعات يومياً — من موظفي الدعم 24/7 إلى أتمتة العمل.',
+          items: [
+            'بوتات دعم عملاء ذكية للواتساب والمواقع',
+            'مساعدي بحث في الملفات وقواعد المعرفة (RAG)',
+            'تأهيل العملاء تلقائياً والربط مع CRM',
+            'ربط نماذج LLM مخصصة ولوحات تحكم ذكية',
+          ],
+        },
+      ]
+    : [
+        {
+          tag: 'Web Engineering',
+          title: 'Website Systems',
+          desc: 'Full-featured web applications and operational systems built for speed, security, and real business workflows.',
+          items: [
+            'Admin Dashboards, CRMs & Inventory Systems',
+            'E-Commerce Stores & Online Booking Platforms',
+            'SaaS MVPs with Auth, Payments & Analytics',
+            'Fast, SEO-Ready Business Websites',
+          ],
+        },
+        {
+          tag: 'iOS & Android',
+          title: 'Mobile Applications',
+          desc: "Smooth, intuitive mobile apps that put your service directly in your customers' hands on both iOS and Android.",
+          items: [
+            'Cross-Platform iOS & Android Development',
+            'On-Demand, Delivery & Booking Apps',
+            'Push Notifications & Real-Time Tracking',
+            'App Store & Google Play Launch Support',
+          ],
+        },
+        {
+          tag: 'Brand & Presence',
+          title: 'Digital Portfolios',
+          desc: 'Memorable, high-converting digital portfolios that turn visitors into clients for founders, creators, and agencies.',
+          items: [
+            'Interactive Personal & Executive Portfolios',
+            'Creative Agency & Studio Showcases',
+            'Case Study Layouts & WhatsApp Lead Capture',
+            'Mobile-First Responsive Design & Hosting Setup',
+          ],
+        },
+        {
+          tag: 'AI & Automation',
+          title: 'AI Solutions',
+          desc: 'Practical AI systems that save hours every day — from 24/7 customer support agents to automated internal workflows.',
+          items: [
+            'WhatsApp & Website AI Customer Support Bots',
+            'Document Q&A & Knowledge Base Assistants (RAG)',
+            'Automated Lead Qualification & CRM Sync',
+            'Custom LLM Integrations & AI Dashboards',
+          ],
+        },
+      ];
+
+  document.querySelectorAll('.service-card').forEach((card, i) => {
+    const c = serviceCardsCopy[i];
+    if (!c) return;
+    card.querySelector('.service-tag').textContent = c.tag;
+    card.querySelector('h3').textContent = c.title;
+    card.querySelector('p').textContent = c.desc;
+    card.querySelectorAll('.service-list li').forEach((li, idx) => {
+      if (c.items[idx]) li.textContent = c.items[idx];
+    });
+    if (svcBtnLabels[i]) card.querySelector('button').textContent = svcBtnLabels[i];
+  });
+
+  const blueprintsCopy = currentLang === 'ar'
+    ? [
+        ['نظام موقع', '2–3 أسابيع', 'بوابة الحجوزات والعمليات الذكية', 'نظام ويب متكامل للعيادات والصالونات وشركات الخدمات مع حجز أونلاين وسجل عملاء ولوحة إيرادات.'],
+        ['حل ذكاء اصطناعي', '1–2 أسبوع', 'موظف استقبال ذكي 24/7 للواتساب والموقع', 'مساعد ذكي مدرب على خدماتك وأسعارك يرد على العملاء فوراً ويؤهل المهتمين للشراء.'],
+        ['تطبيق موبايل', '3–5 أسابيع', 'تطبيق الطلبات وبرامج الولاء', 'تطبيق مخصص لـ iOS و Android مع كتالوج منتجات، دفع سريع، تتبع الطلب، ونقاط مكافآت.'],
+        ['بورتفوليو رقمي', '5–7 أيام', 'واجهة تنفيذية واستوديو إبداعي', 'بورتفوليو تفاعلي أنيق لعرض المشاريع والخدمات مع زر تواصل مباشر عبر واتساب.'],
+        ['نظام موقع', '2–4 أسابيع', 'متجر إلكتروني وإدارة مخزون مخصصة', 'متجر سريع متصل بتتبع المخزون لحظياً وتأكيد الطلبات عبر واتساب وخيارات دفع متعددة.'],
+        ['حل ذكاء اصطناعي', '1–3 أسابيع', 'مساعد معرفة داخلي وأتمتة تقارير', 'اربط ملفات PDF وجداولك ببحث ذكي خاص لفريقك للحصول على إجابات وتقارير فورية.'],
+      ]
+    : [
+        ['Website System', '2–3 Weeks', 'Smart Booking & Operations Portal', 'Complete web system for clinics, salons, or service businesses with online scheduling, client history, automated reminders, and revenue dashboard.'],
+        ['AI Solution', '1–2 Weeks', '24/7 WhatsApp & Web AI Receptionist', 'An AI assistant trained on your services, pricing, and FAQs that answers customer questions instantly, qualifies leads, and hands off hot prospects to you.'],
+        ['Mobile App', '3–5 Weeks', 'On-Demand Ordering & Loyalty App', 'Branded iOS & Android app with product catalog, instant checkout, order status updates, and digital loyalty rewards to drive repeat customers.'],
+        ['Digital Portfolio', '5–7 Days', 'Executive & Studio Showcase', 'Sleek interactive portfolio with animated project previews, service breakdown, downloadable profile, and one-tap WhatsApp inquiry integration.'],
+        ['Website System', '2–4 Weeks', 'Custom E-Commerce & Inventory Hub', 'High-speed online storefront connected to real-time stock tracking, WhatsApp order confirmations, and multi-payment support.'],
+        ['AI Solution', '1–3 Weeks', 'Internal AI Knowledge & Workflow Copilot', 'Connect your PDFs, spreadsheets, and SOPs to a private AI search & drafting tool so your team gets instant answers and automated reports.'],
+      ];
+
+  document.querySelectorAll('.blueprint-card').forEach((card, i) => {
+    const b = blueprintsCopy[i];
+    if (!b) return;
+    card.querySelector('.badge').textContent = b[0];
+    card.querySelector('.timeline').textContent = b[1];
+    card.querySelector('h3').textContent = b[2];
+    card.querySelector('p').textContent = b[3];
+    const demoLink = card.querySelector('a.blueprint-cta');
+    if (demoLink) demoLink.textContent = currentLang === 'ar' ? 'جرّب الديمو الحي ↗' : 'Try Live Demo ↗';
+    const reqBtn = card.querySelector('button.blueprint-cta');
+    if (reqBtn) reqBtn.textContent = currentLang === 'ar' ? 'اطلب ديمو مجاني ←' : 'Request a free demo →';
+  });
+
+  const guaranteeCopy = currentLang === 'ar'
+    ? [
+        ['استجابة سريعة', 'تواصل مباشر مع فريقنا — بدون ردود آلية معقدة.'],
+        ['ديمو مجاني 100% — بدون أي مخاطرة', 'شاهد نموذجاً حياً لفكرتك قبل أن تدفع أي مبلغ.'],
+        ['باقات مرنة', 'أعجبك الديمو؟ انطلق بنسخة MVP سريعة أو نظام متكامل.'],
+      ]
+    : [
+        ['Fast Response', 'Direct chat with our team — no automated dead ends.'],
+        ['100% Free Demo — Zero Risk', 'See a working preview of your idea before you pay anything.'],
+        ['Flexible Packages', 'Love the demo? Move forward with a lean MVP or full custom system.'],
+      ];
+  document.querySelectorAll('.guarantee-item').forEach((item, i) => {
+    if (guaranteeCopy[i]) {
+      item.querySelector('strong').textContent = guaranteeCopy[i][0];
+      item.querySelector('span').textContent = guaranteeCopy[i][1];
+    }
+  });
+
+  const footerLinksCopy = currentLang === 'ar'
+    ? ['خدماتنا', 'نماذج الحلول', 'آلية العمل', 'ديمو مجاني']
+    : ['Services', 'Blueprints', 'Process', 'Free Demo'];
+  document.querySelectorAll('.footer-links a').forEach((a, i) => {
+    if (footerLinksCopy[i]) a.textContent = footerLinksCopy[i];
   });
 
   const processCopy = currentLang === 'ar'
